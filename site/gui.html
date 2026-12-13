@@ -76,7 +76,7 @@
         <li>Drop files or folders onto the window.</li>
         <li>Name them on the command line: <code>encspect-gui song.mp3</code> or <code>encspect-gui ~/Music</code>.</li>
       </ul>
-      <p>Include Subfolders walks the whole tree. Show Only Audio hides files in which no audio was found. Stop cancels a run. A folder seen before fills in at once from a cache of file summaries, and View, Refresh (F5, or Cmd+R on macOS) lists the folder again.</p>
+      <p>Include Subfolders walks the whole tree. Show Only Audio hides files in which no audio was found. Both are also check items in the View menu. Stop cancels a run. A folder seen before fills in at once from a cache of file summaries, and View, Refresh (F5, or Cmd+R on macOS) lists the folder again.</p>
       <p>The app is the same download as the command-line tool: unpack the <a href="./#download">release archive</a> and start <code>encspect-gui</code>. It is not signed, so the system asks the first time. <a href="./#download-notes">Which archive to take, and the first run</a>, are explained in the download section.</p>
     </section>
 
@@ -93,7 +93,8 @@
       <ul>
         <li><strong>Streams</strong> at the top, with codec, coding class, channel layout and, where known, the evidence about the file&rsquo;s history.</li>
         <li><strong>Structure tree.</strong> Every field with its value, unit, offset and length. Even a stream of 100,000 frames opens at once.</li>
-        <li><strong>Hex view.</strong> Selecting a node marks its bytes, down to single bits.</li>
+        <li><strong>Hex view.</strong> Selecting a node marks its bytes, down to single bits. A click sets a byte cursor that the arrow keys move.</li>
+        <li><strong>Copy.</strong> The right-click menus copy a tree node&rsquo;s value or its report text, a finding, or the selected hex rows.</li>
         <li><strong>Findings.</strong> Filter by severity; selecting one selects its node.</li>
         <li><strong>Explanations.</strong> Hover a row for what the field is. The panel under the hex view adds a &ldquo;Learn More&rdquo; link to a background article, such as mid/side stereo or the bit reservoir.</li>
         <li><strong>Analyze as&hellip;</strong> for a file whose format was not detected or detected wrongly.</li>
@@ -131,10 +132,11 @@
       </figure>
       <p>Choose Decode Audio in the detail window to decode the file once. That compares the checksums that cover decoded audio (the header then shows <code>Verified: yes</code>, <code>no</code> or <code>unknown</code>) and measures the audio. The Audio entries of the Graphs tab then show:</p>
       <ul>
-        <li>Waveform, Spectrogram and Spectrum;</li>
+        <li>Waveform, Spectrogram and Spectrum, where a Nyquist edge that is found is marked;</li>
         <li>Loudness and Figures: levels, loudness and true peak, with units.</li>
       </ul>
       <p>Decoding reads the whole file, so it takes longer than the analysis. Stop ends it and leaves the analysis as it was. Figures are measurements, not verdicts.</p>
+      <p>Not shown yet: the audio panels show neither the conversion of a WavPack DSD stream nor the Ultrasonic Band Power.</p>
     </section>
 
     <section class="prose">

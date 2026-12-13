@@ -85,7 +85,7 @@
         </li>
         <li class="card">
           <h3>Measured audio</h3>
-          <p>Audio that a decoder reads (FLAC, WavPack, Monkey&rsquo;s Audio, TTA, Apple Lossless, TAK, Dolby TrueHD and MLP; MPEG audio, Vorbis, Opus, Speex, Musepack, the DTS core, AC-3 and E-AC-3; and the samples of WAV and AIFF) gets its spectrum and spectral cutoff, spectrogram, waveform, levels, loudness after EBU R 128, and true peak.</p>
+          <p>Audio that a decoder reads (FLAC, WavPack, with its DSD converted to PCM, Monkey&rsquo;s Audio, TTA, Apple Lossless, TAK, Dolby TrueHD and MLP; MPEG audio, AAC including xHE-AAC, Windows Media Audio, Vorbis, Opus, Speex, Musepack, the DTS core, AC-3 and E-AC-3; and the samples of WAV and AIFF, with Microsoft ADPCM, IMA ADPCM and GSM 6.10) gets its spectrum and spectral cutoff, spectrogram, waveform, levels, loudness after EBU R 128, and true peak.</p>
         </li>
       </ul>
     </section>
@@ -121,7 +121,7 @@
       <dl class="formats">
         <div>
           <dt>Lossy</dt>
-          <dd>MPEG audio (MP1, MP2, MP3), AAC including HE-AAC and xHE-AAC, Vorbis, Opus, Speex, Musepack, AC-3 and E-AC-3 with Dolby Atmos object audio, DTS, Windows Media Audio</dd>
+          <dd>MPEG audio (MP1, MP2, MP3), AAC including HE-AAC and xHE-AAC, Microsoft ADPCM, IMA ADPCM and GSM 6.10, Vorbis, Opus, Speex, Musepack, AC-3 and E-AC-3 with Dolby Atmos object audio, DTS, Windows Media Audio</dd>
         </div>
         <div>
           <dt>Lossless</dt>
@@ -145,7 +145,7 @@
 
     <section id="download">
       <h2 id="download-title">Download</h2>
-      <p>Version 0.4.0, a pre-release: builds for Windows, macOS and Linux, on x64 and ARM64, are on the <a href="https://github.com/smares/encspect/releases/latest">latest release page</a>. They are not signed; <a href="#download-notes">see below</a>.</p>
+      <p>Version 0.5.0, a pre-release: builds for Windows, macOS and Linux, on x64 and ARM64, are on the <a href="https://github.com/smares/encspect/releases/latest">latest release page</a>. They are not signed; <a href="#download-notes">see below</a>.</p>
       <p>The command-line tool prints the structure tree of a file, or a JSON report:</p>
       <figure class="code">
         <figcaption id="cli-caption">Analyze a file, and measure its decoded audio</figcaption>
