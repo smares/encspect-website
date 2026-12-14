@@ -65,7 +65,7 @@
         <li>the encoder, with its confidence, and &ldquo;Written by&rdquo;, the software that wrote the file around the audio;</li>
         <li>tags, protection, and the findings counted by severity.</li>
       </ul>
-      <p>Click a column to sort by it. Durations and bitrates sort as numbers.</p>
+      <p>Click a column&rsquo;s header to sort by it, ascending and then descending, with an arrow showing the direction; Ctrl+click (Cmd+click on macOS) clears the sort. Durations and bitrates sort as numbers. Drag a header&rsquo;s edge to make a column wider or narrower; where the columns are wider than the window, the list scrolls sideways. Moving a column by dragging its header is not available in 0.5.5.</p>
     </section>
 
     <section class="prose">
@@ -77,15 +77,15 @@
         <li>Name them on the command line: <code>encspect-gui song.mp3</code> or <code>encspect-gui ~/Music</code>.</li>
       </ul>
       <p>Include Subfolders walks the whole tree. Show Only Audio hides files in which no audio was found. Both are also check items in the View menu. Stop cancels a run. A folder seen before fills in at once from a cache of file summaries, and View, Refresh (F5, or Cmd+R on macOS) lists the folder again.</p>
-      <p>The app is the same download as the command-line tool: unpack the <a href="./#download">release archive</a> and start <code>encspect-gui</code>. It is not signed, so the system asks the first time. <a href="./#download-notes">Which archive to take, and the first run</a>, are explained in the download section.</p>
+      <p>The app is in the same archive as the command-line tool: unpack the <a href="./#download">release archive</a> and start <code>encspect-gui</code>. Since 0.5.5 it is a NativeAOT program on all six platforms and starts faster; its native libraries are files next to it in the archive, which stay together with it (0.5.0 shipped a single file). On x64 it needs x86-64-v2, as the command-line tool does. It is not signed, so the system asks the first time, and on macOS the unpacked folder needs <code>xattr -dr com.apple.quarantine</code> first. <a href="./#download-notes">Which archive to take, and the first run</a>, are explained in the download section.</p>
     </section>
 
     <section class="shot-section">
       <h2 id="detail-title">The detail window</h2>
       <figure class="gallery-fig">
         <picture class="shot">
-          <source media="(prefers-color-scheme: dark)" srcset="images/detail-dark-1280.webp 1280w, images/detail-dark-2560.webp 2560w" sizes="(max-width: 72rem) 100vw, 72rem" width="2560" height="1237">
-          <img src="images/detail-light-1280.webp" srcset="images/detail-light-1280.webp 1280w, images/detail-light-2560.webp 2560w" sizes="(max-width: 72rem) 100vw, 72rem" width="2560" height="1237" loading="lazy" alt="Encspect's detail window with three findings of an MP3 file, the structure tree and the hex view of the selected frame">
+          <source media="(prefers-color-scheme: dark)" srcset="images/detail-dark-1280.webp 1280w, images/detail-dark-2560.webp 2560w" sizes="(max-width: 72rem) 100vw, 72rem" width="2560" height="1189">
+          <img src="images/detail-light-1280.webp" srcset="images/detail-light-1280.webp 1280w, images/detail-light-2560.webp 2560w" sizes="(max-width: 72rem) 100vw, 72rem" width="2560" height="1189" loading="lazy" alt="Encspect's detail window with three findings of an MP3 file, the structure tree and the hex view of the selected frame">
         </picture>
         <figcaption>The detail window: findings, the structure tree and the hex view with the selected frame marked.</figcaption>
       </figure>
@@ -106,8 +106,8 @@
       <h2 id="graphs-title">Graphs</h2>
       <figure class="gallery-fig">
         <picture class="shot">
-          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1517">
-          <img src="images/frame-map-light-2560.webp" width="2560" height="1517" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
+          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1469">
+          <img src="images/frame-map-light-2560.webp" width="2560" height="1469" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
         </picture>
         <figcaption>The Frame Map: one square per frame, here the bitrate of every frame of a joint stereo recording of almost seven minutes.</figcaption>
       </figure>
@@ -142,7 +142,7 @@
     <section class="prose">
       <h2 id="look-title">Look and platforms</h2>
       <ul>
-        <li>Light and dark mode, the accent color and the font follow the system.</li>
+        <li>The Fluent 2 theme (Avalonia 12.2.1) in light and dark mode; the accent color and the font follow the system.</li>
         <li>File dialogs are the system&rsquo;s, and macOS has its menu bar.</li>
         <li>Windows, macOS and Linux. On Linux the app runs on X11 (under XWayland on a Wayland desktop); native Wayland is experimental and opt-in.</li>
         <li>Help, About Encspect (the application menu on macOS) shows the version, which is the same string as <code>encspect --version</code>.</li>
