@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="text-scale" content="scale">
   <title>Formats and Tags</title>
-  <meta name="description" content="The audio formats, containers and tags Encspect 0.4.0 reads, with the versions of each tag format.">
+  <meta name="description" content="The audio formats, containers and tags Encspect 0.5.0 reads, with the versions of each tag format.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -47,7 +47,7 @@
   <main id="main">
     <section class="page-head">
       <h1 id="page-title">Formats and Tags</h1>
-      <p class="lead">What Encspect 0.4.0 reads. Each container is read at its own level, and each stream by its frames.</p>
+      <p class="lead">What Encspect 0.5.0 reads. Each container is read at its own level, and each stream by its frames.</p>
     </section>
 
     <section class="prose">
@@ -59,11 +59,11 @@
         </div>
         <div>
           <dt>AAC</dt>
-          <dd>In MP4, ADTS and ADIF, including HE-AAC, HE-AAC v2 and xHE-AAC. Not decoded yet (planned for 0.5).</dd>
+          <dd>In MP4, ADTS and ADIF, including HE-AAC, HE-AAC v2 and xHE-AAC. Decoded for measurement: AAC LC, HE-AAC and HE-AAC v2, AAC Main and LTP, ER AAC LC, LTP, LD and ELD, and xHE-AAC (USAC). Not decoded, among others: AAC SSR, the error resilient types other than ER AAC LC, LTP, LD and ELD at epConfig 0, AAC Main with frames of 960 samples, and for xHE-AAC the time-warped MDCT, a frame of PVC mode 3 and some MPEG Surround 2-1-2 configurations. Coupling channel elements and gain control data are read, not applied. What is not decoded is listed in the <a href="https://github.com/smares/encspect/blob/v0.5.0/docs/formats/aac.md#decoding">AAC documentation</a>.</dd>
         </div>
         <div>
           <dt>Vorbis, Opus, Speex</dt>
-          <dd>In Ogg; Vorbis also in Matroska, and Opus also in MP4 and Matroska. All three are decoded for measurement. Opus mapping family 3 and unknown families are not decoded, and lost frames are not concealed. A Vorbis setup header that states a very large codebook is not decoded.</dd>
+          <dd>In Ogg; Vorbis also in Matroska, and Opus also in MP4 and Matroska. All three are decoded for measurement. Opus mapping families other than 0, 1, 2, 3 and 255 are not decoded, and lost frames are not concealed. A Vorbis setup header that states a very large codebook is not decoded.</dd>
         </div>
         <div>
           <dt>Musepack</dt>
@@ -79,7 +79,7 @@
         </div>
         <div>
           <dt>Windows Media Audio</dt>
-          <dd>Versions 1 and 2, Professional, Lossless and Voice, in ASF. Not decoded yet (planned for 0.5).</dd>
+          <dd>Versions 1 and 2, Professional, Lossless and Voice, in ASF, in WAV and in Matroska (<code>A_MS/ACM</code>). Each is decoded for measurement. The Voice decoder agrees with FFmpeg&rsquo;s decoder, not with Microsoft&rsquo;s, which differs after the synthesis; Lossless frames with arithmetic coding or LPC are not decoded.</dd>
         </div>
         <div>
           <dt>FLAC</dt>
@@ -87,7 +87,7 @@
         </div>
         <div>
           <dt>WavPack</dt>
-          <dd>Lossless, hybrid and DSD, with correction files, and the legacy files of WavPack 1 to 3. Decoded, verifying the CRCs and the MD5, and measured. DSD is decoded to its 1-bit samples for the checks but not measured.</dd>
+          <dd>Lossless, hybrid and DSD, with correction files, and the legacy files of WavPack 1 to 3. Decoded, verifying the CRCs and the MD5, and measured. DSD is converted to PCM for the measurements, which gives it a spectrum, a cutoff and loudness; the first and last 0.3 ms are withheld.</dd>
         </div>
         <div>
           <dt>Monkey's Audio</dt>
@@ -114,8 +114,8 @@
           <dd>Header level: its blocks with checksums, the stored WAV header and the encoder settings, with the correction file of a pair. Not decoded.</dd>
         </div>
         <div>
-          <dt>PCM in WAV and AIFF</dt>
-          <dd>PCM, floating-point, A-law and mu-law samples, decoded for measurement. Other codings, such as Microsoft and IMA ADPCM and GSM 6.10, are named by their format tag and read at header level.</dd>
+          <dt>PCM, ADPCM and GSM 6.10 in WAV and AIFF</dt>
+          <dd>PCM, floating-point, A-law and mu-law samples, and Microsoft ADPCM, IMA ADPCM and GSM 6.10 (also as AIFF-C <code>ima4</code> and <code>GSM </code>), decoded for measurement. Other compressed codings are named by their format tag and read at header level.</dd>
         </div>
       </dl>
     </section>
@@ -137,11 +137,11 @@
         </div>
         <div>
           <dt>ASF</dt>
-          <dd>WMA, WMV and ASF files, with MP3 and AC-3 audio handed to their parsers. Other codings that have parsers elsewhere (PCM, A-law, mu-law, DTS, MPEG Layer I and II) are named, not analyzed, and routing them is planned for 0.5; E-AC-3 in ASF is not routed.</dd>
+          <dd>WMA, WMV and ASF files, with MPEG audio (Layers I to III), AC-3, PCM, A-law and mu-law audio handed to their parsers. DTS in ASF is still named, not analyzed, and E-AC-3 in ASF is not routed.</dd>
         </div>
         <div>
           <dt>WAV and Wave64</dt>
-          <dd>RIFF, RIFX, RF64, BW64 and Wave64, with all their chunks. MPEG audio, AC-3, E-AC-3 and DTS inside are read by their parsers, also as IEC 61937 bursts, which hold AAC as well.</dd>
+          <dd>RIFF, RIFX, RF64, BW64 and Wave64, with all their chunks. MPEG audio, AC-3, E-AC-3, DTS and Windows Media Audio inside are read by their parsers; AC-3, E-AC-3, DTS, AAC and MPEG audio are also read as IEC 61937 bursts.</dd>
         </div>
         <div>
           <dt>AIFF</dt>
@@ -180,7 +180,7 @@
 
     <section class="prose">
       <h2 id="more-title">More</h2>
-      <p>Each format has a page of its own in the documentation, with what is read, what is reported and what is not covered: <a href="https://github.com/smares/encspect/blob/v0.4.0/docs/formats/README.md">formats</a> and <a href="https://github.com/smares/encspect/blob/v0.4.0/docs/tags/README.md">tags</a> on GitHub.</p>
+      <p>Each format has a page of its own in the documentation, with what is read, what is reported and what is not covered: <a href="https://github.com/smares/encspect/blob/v0.5.0/docs/formats/README.md">formats</a> and <a href="https://github.com/smares/encspect/blob/v0.5.0/docs/tags/README.md">tags</a> on GitHub.</p>
     </section>
   </main>
 
