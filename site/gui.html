@@ -65,7 +65,7 @@
         <li>the encoder, with its confidence, and &ldquo;Written by&rdquo;, the software that wrote the file around the audio;</li>
         <li>tags, protection, and the findings counted by severity.</li>
       </ul>
-      <p>Click a column&rsquo;s header to sort by it, ascending and then descending, with an arrow showing the direction; Ctrl+click (Cmd+click on macOS) clears the sort. Durations and bitrates sort as numbers. Drag a header&rsquo;s edge to make a column wider or narrower; where the columns are wider than the window, the list scrolls sideways. Two things are not available in 0.5.5: moving a column by dragging its header, and Shift+click on a second header to sort by two columns. One column sorts at a time.</p>
+      <p>Click a column&rsquo;s header to sort by it, ascending and then descending, with an arrow showing the direction; Ctrl+click (Cmd+click on macOS) clears the sort. Durations and bitrates sort as numbers. Drag a header&rsquo;s edge to make a column wider or narrower; where the columns are wider than the window, the list scrolls sideways. Two things are not available in 0.6.0: moving a column by dragging its header, and Shift+click on a second header to sort by two columns. One column sorts at a time.</p>
     </section>
 
     <section class="prose">
@@ -77,7 +77,7 @@
         <li>Name them on the command line: <code>encspect-gui song.mp3</code> or <code>encspect-gui ~/Music</code>.</li>
       </ul>
       <p>Include Subfolders walks the whole tree. Show Only Audio hides files in which no audio was found. Both are also check items in the View menu. Stop cancels a run. A folder seen before fills in at once from a cache of file summaries, and View, Refresh (F5, or Cmd+R on macOS) lists the folder again.</p>
-      <p>The app is in the same archive as the command-line tool: unpack the <a href="./#download">release archive</a> and start <code>encspect-gui</code>. Since 0.5.5 it is a NativeAOT program on all six platforms and starts faster; its native libraries are files next to it in the archive, which stay together with it (0.5.0 shipped a single file). On x64 it needs x86-64-v2, as the command-line tool does. It is not signed, so the system asks the first time, and on macOS the unpacked folder needs <code>xattr -dr com.apple.quarantine</code> first. <a href="./#download-notes">Which archive to take, and the first run</a>, are explained in the download section.</p>
+      <p>The app is in the same archive as the command-line tool: unpack the <a href="./#download">release archive</a> and start <code>encspect-gui</code>. It is a NativeAOT program on all six platforms; its native libraries are files next to it in the archive, which stay together with it. On x64 it needs x86-64-v2, as the command-line tool does. It is not signed, so the system asks the first time, and on macOS the unpacked folder needs <code>xattr -dr com.apple.quarantine</code> first. <a href="./#download-notes">Which archive to take, and the first run</a>, are explained in the download section.</p>
     </section>
 
     <section class="shot-section">
@@ -91,7 +91,7 @@
       </figure>
       <p>Press Enter or double-click a file to open it. The window is reused for the next file you pick; &ldquo;Open in New Window&rdquo; in the list&rsquo;s context menu keeps one on its file, for comparing two.</p>
       <ul>
-        <li><strong>Streams</strong> at the top, with codec, coding class, channel layout and, where known, the evidence about the file&rsquo;s history.</li>
+        <li><strong>Streams</strong> at the top, with codec, coding class, channel layout and, where known, the evidence about the file&rsquo;s history. Where the file states its gain or loudness, a &ldquo;Stated&rdquo; line lists the values.</li>
         <li><strong>Structure tree.</strong> Every field with its value, unit, offset and length. Even a stream of 100,000 frames opens at once.</li>
         <li><strong>Hex view.</strong> Selecting a node marks its bytes, down to single bits. A click sets a byte cursor that the arrow keys move.</li>
         <li><strong>Copy.</strong> The right-click menus copy a tree node&rsquo;s value or its report text, a finding, or the selected hex rows.</li>
@@ -106,8 +106,8 @@
       <h2 id="graphs-title">Graphs</h2>
       <figure class="gallery-fig">
         <picture class="shot">
-          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1469">
-          <img src="images/frame-map-light-2560.webp" width="2560" height="1469" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
+          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1509">
+          <img src="images/frame-map-light-2560.webp" width="2560" height="1509" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
         </picture>
         <figcaption>The Frame Map: one square per frame, here the bitrate of every frame of a joint stereo recording of almost seven minutes.</figcaption>
       </figure>
@@ -133,16 +133,15 @@
       <p>Choose Decode Audio in the detail window to decode the file once. That compares the checksums that cover decoded audio (the header then shows <code>Verified: yes</code>, <code>no</code> or <code>unknown</code>) and measures the audio. The Audio entries of the Graphs tab then show:</p>
       <ul>
         <li>Waveform, Spectrogram and Spectrum; the Spectrum marks a Nyquist edge where one is found;</li>
-        <li>Loudness and Figures: levels, loudness and true peak, with units.</li>
+        <li>Loudness and Figures: levels, loudness and true peak, with units, after what the file itself states about them.</li>
       </ul>
       <p>Decoding reads the whole file, so it takes longer than the analysis. Stop ends it and leaves the analysis as it was. Figures are measurements, not verdicts.</p>
-      <p>Not shown yet: the audio panels show neither the conversion of a WavPack DSD stream nor the Ultrasonic Band Power.</p>
     </section>
 
     <section class="prose">
       <h2 id="look-title">Look and platforms</h2>
       <ul>
-        <li>The Fluent 2 theme (Avalonia 12.2.1) in light and dark mode; the accent color and the font follow the system.</li>
+        <li>The Fluent 2 theme (Avalonia 12.2.2) in light and dark mode; the accent color and the font follow the system.</li>
         <li>File dialogs are the system&rsquo;s, and macOS has its menu bar.</li>
         <li>Windows, macOS and Linux. On Linux the app runs on X11 (under XWayland on a Wayland desktop); native Wayland is experimental and opt-in. The versions are under <a href="./#system-requirements">System requirements</a>.</li>
         <li>Help, About Encspect (the application menu on macOS) shows the version, which is the same string as <code>encspect --version</code>.</li>
