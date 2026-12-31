@@ -83,7 +83,7 @@ encspect ~/Music/album</code></pre>
         <li>A folder is analyzed with all its subfolders, hidden files included, in the order of their paths.</li>
         <li>Detection looks at the bytes, not the file extension.</li>
         <li>Reports are written as each file is finished, so a long run starts printing at once.</li>
-        <li>A WavPack or OptimFROG file is reported together with its correction file when that sits beside it.</li>
+        <li>A WavPack or OptimFROG file is reported together with its correction file, and a multichannel <code>.mp2</code> with its <code>.ext</code> extension bitstream, when that sits beside it.</li>
         <li>Standard input is not read. After <code>--</code>, every argument is a file or folder, even one that starts with a dash.</li>
       </ul>
     </section>
@@ -102,7 +102,7 @@ encspect ~/Music/album</code></pre>
         </div>
         <div>
           <dt><code>--csv</code></dt>
-          <dd>One summary row per file: format, codec, duration, bitrate, sample rate, channels, encoder, tags, finding counts and more. 0.5.0 adds the columns <code>Nyquist Edge Rate (Hz)</code> and <code>Replicated Bands From (Hz)</code>, which move the columns after them.</dd>
+          <dd>One summary row per file: format, codec, duration, bitrate, sample rate, channels, encoder, tags, finding counts and more. 0.6.0 has 58 columns (0.5.5 had 48): <code>Extension Bitstream</code> and nine <code>Stated</code> columns are new and move the columns after them, and five headers are spelled differently: <code>HasObjectAudio</code>, <code>IsProtected</code>, <code>IsVerified</code>, <code>Inter-Channel Coherence from (Hz)</code> and <code>Replicated Bands from (Hz)</code>.</dd>
         </div>
       </dl>
       <figure class="code">
@@ -131,7 +131,7 @@ encspect --csv ~/Music &gt; library.csv</code></pre>
         </div>
         <div>
           <dt><code>--hide</code></dt>
-          <dd>Leaves sections out of the text tree and JSON: <code>tags</code>, <code>frames</code>, <code>side-info</code>, <code>statistics</code>, <code>measurements</code>.</dd>
+          <dd>Leaves sections out of the text tree and JSON: <code>tags</code>, <code>frames</code>, <code>side-info</code>, <code>statistics</code>, <code>measurements</code>, <code>stated</code>. Only <code>stated</code> also applies to <code>--csv</code>, whose stated columns it empties.</dd>
         </div>
         <div>
           <dt><code>--explain</code></dt>
@@ -177,15 +177,18 @@ encspect --fail-on warning --verify ~/Music/flac</code></pre>
         <li><strong>Findings.</strong> Anything odd, such as truncation, a broken checksum or a tag that breaks its specification, is listed as a finding with a severity (info, warning or error) that points at the node it concerns. Damaged files get findings, not crashes.</li>
         <li><strong>Encoder and writer.</strong> The encoder named by the stream&rsquo;s own evidence, and the software that wrote the container, each with a confidence.</li>
         <li><strong>Verified.</strong> With <code>--verify</code>, a stream that stores checksums gets a line that reads <code>yes</code>, <code>no</code> or <code>unknown</code>, with the details in parentheses.</li>
-        <li><strong>Measurements.</strong> With <code>--measure</code>, lines such as these appear under the stream, each with its basis:</li>
+        <li><strong>Measurements.</strong> With <code>--measure</code>, lines such as these appear under the stream, each with its basis. The &ldquo;Stated&rdquo; block among them, shown with or without <code>--measure</code>, lists what the file itself says about its gain and loudness:</li>
       </ul>
       <figure class="code">
-        <figcaption id="measure-cap">An excerpt of measured figures</figcaption>
+        <figcaption id="measure-cap">An excerpt: a stated block and measured figures</figcaption>
         <div class="copyable">
-          <pre role="region" aria-labelledby="measure-cap" tabindex="0"><code>Spectral Cutoff: 16,796 Hz (a step of 59.1 dB, transition from 16,538 Hz, in 20 of 20 frames with signal), measured from the decoded audio
-Sample Peak: -8.7 dBFS
-Integrated Loudness: -20.4 LUFS
-Maximum True Peak Level: -8.6 dBTP</code></pre>
+          <pre role="region" aria-labelledby="measure-cap" tabindex="0"><code>Spectral Cutoff: 16,150 Hz (a step of 38.3 dB, transition from 16,021 Hz, in 10 of 10 frames with signal), measured from the decoded audio
+Stated: what the file says about its gain and loudness, not checked here
+  Peak: -8.69 dBFS (Peak, LAME tag)
+  Track Gain: -6.00 dB (Radio Replay Gain, LAME tag; reference 89 dB SPL)
+Sample Peak: -8.7 dBFS (front left -8.7, front right -8.7)
+Integrated Loudness: -9.5 LUFS
+Maximum True Peak Level: -8.7 dBTP (front left -8.7, front right -8.7)</code></pre>
         </div>
       </figure>
       <p>Encspect does not play or convert audio. It decodes only to check checksums and to measure. WavPack&rsquo;s DSD is converted to PCM for the measurements.</p>
@@ -205,7 +208,7 @@ Maximum True Peak Level: -8.6 dBTP</code></pre>
         </div>
         <div>
           <dt><code>2</code></dt>
-          <dd>Wrong usage.</dd>
+          <dd>Wrong usage, such as an unknown option or an empty argument.</dd>
         </div>
         <div>
           <dt><code>3</code></dt>

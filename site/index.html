@@ -85,7 +85,7 @@
         </li>
         <li class="card">
           <h3>Measured audio</h3>
-          <p>Audio that a decoder reads (FLAC, WavPack (its DSD converted to PCM), Monkey&rsquo;s Audio, TTA, Apple Lossless, TAK, Dolby TrueHD and MLP; MPEG audio, AAC including xHE-AAC, Windows Media Audio, Vorbis, Opus, Speex, Musepack, the DTS core, AC-3 and E-AC-3; and the samples of WAV and AIFF, with Microsoft ADPCM, IMA ADPCM and GSM 6.10) gets its spectrum and spectral cutoff, spectrogram, waveform, levels, loudness after EBU R 128, and true peak.</p>
+          <p>Audio that a decoder reads (FLAC, WavPack (its DSD converted to PCM), Monkey&rsquo;s Audio, TTA, Apple Lossless, TAK, Dolby TrueHD and MLP; MPEG audio, AAC including xHE-AAC, Windows Media Audio, Vorbis, Opus, Speex, Musepack, the DTS core, AC-3 and E-AC-3; and the samples of WAV and AIFF, with Microsoft ADPCM, IMA ADPCM and GSM 6.10) gets its spectrum and spectral cutoff, spectrogram, waveform, levels, loudness after EBU R 128, and true peak. What a file or its tags state about gain and loudness is listed apart from what is measured.</p>
         </li>
       </ul>
     </section>
@@ -101,8 +101,8 @@
       </figure>
       <figure>
         <picture class="shot">
-          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1469">
-          <img src="images/frame-map-light-2560.webp" width="2560" height="1469" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
+          <source media="(prefers-color-scheme: dark)" srcset="images/frame-map-dark-2560.webp" width="2560" height="1509">
+          <img src="images/frame-map-light-2560.webp" width="2560" height="1509" loading="lazy" alt="The Frame Map of a 6:41 MP3 file with one square per frame colored by bitrate">
         </picture>
         <figcaption>The Frame Map: one square per frame, here the bitrate of every frame of a joint stereo recording of almost seven minutes.</figcaption>
       </figure>
@@ -121,11 +121,11 @@
       <dl class="formats">
         <div>
           <dt>Lossy</dt>
-          <dd>MPEG audio (MP1, MP2, MP3), AAC including HE-AAC and xHE-AAC, Microsoft ADPCM, IMA ADPCM and GSM 6.10, Vorbis, Opus, Speex, Musepack, AC-3 and E-AC-3 with Dolby Atmos object audio, DTS, Windows Media Audio</dd>
+          <dd>MPEG audio (MP1, MP2, MP3, with mp3PRO, MP3 Surround and MP3+V), DCC-Studio&rsquo;s <code>.mpp</code> files, AAC including HE-AAC and xHE-AAC, Microsoft ADPCM, IMA ADPCM and GSM 6.10, Vorbis, Opus, Speex, Musepack, AC-3 and E-AC-3 with Dolby Atmos object audio, DTS, Windows Media Audio</dd>
         </div>
         <div>
           <dt>Lossless</dt>
-          <dd>FLAC, WavPack, Monkey's Audio, TTA, Apple Lossless, Dolby TrueHD and MLP, DTS-HD Master Audio, Windows Media Audio Lossless, OptimFROG and TAK</dd>
+          <dd>FLAC, WavPack, Monkey's Audio, TTA, Apple Lossless, Dolby TrueHD and MLP, DTS-HD Master Audio, Windows Media Audio Lossless, mp3HD, OptimFROG and TAK</dd>
         </div>
         <div>
           <dt>Containers</dt>
@@ -145,7 +145,7 @@
 
     <section id="download">
       <h2 id="download-title">Download</h2>
-      <p>Version 0.5.5, a pre-release: builds for Windows, macOS and Linux, on x64 and ARM64, are on the <a href="https://github.com/smares/encspect/releases/latest">latest release page</a>. They are not signed; <a href="#download-notes">see below</a>.</p>
+      <p>Version 0.6.0, a pre-release: builds for Windows, macOS and Linux, on x64 and ARM64, are on the <a href="https://github.com/smares/encspect/releases/latest">latest release page</a>. They are not signed; <a href="#download-notes">see below</a>.</p>
       <p>The command-line tool prints the structure tree of a file, or a JSON report:</p>
       <figure class="code">
         <figcaption id="cli-caption">Analyze a file, and measure its decoded audio</figcaption>
@@ -175,7 +175,7 @@ encspect --measure song.flac</code></pre>
       <ul>
         <li>On x64 there is also a <code>-v3</code> archive for processors with AVX2. If you are unsure, unpack it and run <code>encspect --version</code>: if it prints the version, use it; otherwise take the other archive.</li>
         <li>The programs are not signed, so Windows and macOS ask before running them the first time. The release notes say what to click.</li>
-        <li>On macOS, clear the quarantine of the whole unpacked folder first, in Terminal, because macOS may refuse each library separately: <code>xattr -dr com.apple.quarantine encspect-0.5.5-osx-arm64</code> (use your folder&rsquo;s name).</li>
+        <li>On macOS, clear the quarantine of the whole unpacked folder first, in Terminal, because macOS may refuse each library separately: <code>xattr -dr com.apple.quarantine encspect-0.6.0-osx-arm64</code> (use your folder&rsquo;s name).</li>
       </ul>
       <ul class="link-row" role="list">
         <li><a href="cli.html">The command line</a></li>
