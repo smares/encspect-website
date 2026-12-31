@@ -83,7 +83,7 @@ encspect ~/Music/album</code></pre>
         <li>A folder is analyzed with all its subfolders, hidden files included, in the order of their paths.</li>
         <li>Detection looks at the bytes, not the file extension.</li>
         <li>Reports are written as each file is finished, so a long run starts printing at once.</li>
-        <li>A WavPack or OptimFROG file is reported together with its correction file when that sits beside it.</li>
+        <li>A WavPack or OptimFROG file is reported together with its correction file, and a multichannel <code>.mp2</code> with its <code>.ext</code> extension bitstream, when that sits beside it.</li>
         <li>Standard input is not read. After <code>--</code>, every argument is a file or folder, even one that starts with a dash.</li>
       </ul>
     </section>
@@ -102,7 +102,7 @@ encspect ~/Music/album</code></pre>
         </div>
         <div>
           <dt><code>--csv</code></dt>
-          <dd>One summary row per file: format, codec, duration, bitrate, sample rate, channels, encoder, tags, finding counts and more. 0.6.0 has 58 columns (0.5.5 had 48): <code>Extension Bitstream</code> and nine <code>Stated</code> columns are new and move the columns after them, and <code>Replicated Bands From (Hz)</code> is now <code>Replicated Bands from (Hz)</code>.</dd>
+          <dd>One summary row per file: format, codec, duration, bitrate, sample rate, channels, encoder, tags, finding counts and more. 0.6.0 has 58 columns (0.5.5 had 48): <code>Extension Bitstream</code> and nine <code>Stated</code> columns are new and move the columns after them, and five headers are spelled differently: <code>HasObjectAudio</code>, <code>IsProtected</code>, <code>IsVerified</code>, <code>Inter-Channel Coherence from (Hz)</code> and <code>Replicated Bands from (Hz)</code>.</dd>
         </div>
       </dl>
       <figure class="code">

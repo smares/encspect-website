@@ -55,7 +55,7 @@
       <dl class="formats">
         <div>
           <dt>MPEG audio</dt>
-          <dd>MP1, MP2 and MP3, with VBR headers, mp3PRO, MP3+V, MP3 Surround, mp3HD and MPEG-2 multichannel with its <code>.ext</code> extension bitstream. Decoded for measurement: Layers I to III, the multichannel and multilingual channels, mp3PRO and half-rate MP3+V at twice the core&rsquo;s rate, MP3 Surround as 5.1 (without its coherence values) and mp3HD&rsquo;s original audio. mp3HD&rsquo;s stored checks cover the coded data only.</dd>
+          <dd>MP1, MP2 and MP3, with VBR headers, mp3PRO, MP3+V, MP3 Surround, mp3HD and MPEG-2 multichannel with its <code>.ext</code> extension bitstream. Decoded for measurement: Layers I to III, the multichannel channels, the multilingual ones in Layer II, mp3PRO and half-rate MP3+V at twice the core&rsquo;s rate, MP3 Surround as 5.1 (without its coherence values) and mp3HD&rsquo;s original audio. mp3HD&rsquo;s stored checks cover the coded data only.</dd>
         </div>
         <div>
           <dt>DCC-Studio</dt>
@@ -83,11 +83,11 @@
         </div>
         <div>
           <dt>Windows Media Audio</dt>
-          <dd>Versions 1 and 2, Professional (its 32&nbsp;kbit/s mode and upper band included), Lossless and Voice, in ASF, in WAV and in Matroska (<code>A_MS/ACM</code>). Each is decoded for measurement. The Voice decoder agrees with FFmpeg&rsquo;s decoder, not with Microsoft&rsquo;s, which differs after the synthesis; Lossless frames with arithmetic coding or LPC are not decoded.</dd>
+          <dd>Versions 1 and 2, Professional (its 32&nbsp;kbit/s mode and upper band included), Lossless and Voice, in ASF, in WAV and in Matroska (<code>A_MS/ACM</code>). Each is decoded for measurement. The Voice decoder agrees with FFmpeg&rsquo;s decoder, not with Microsoft&rsquo;s, which differs after the synthesis; Lossless frames with arithmetic coding or LPC, and Professional&rsquo;s extended headers in other forms (such as the public <code>v3c</code> files), are not decoded.</dd>
         </div>
         <div>
           <dt>FLAC</dt>
-          <dd>Native, in Ogg, in MP4 and in Matroska, also streams without STREAMINFO. Decoded, verifying the audio's MD5, and measured.</dd>
+          <dd>Native, in Ogg, in MP4 and in Matroska. Decoded, verifying the audio's MD5, and measured; streams without STREAMINFO are decoded too, with no MD5 to compare.</dd>
         </div>
         <div>
           <dt>WavPack</dt>
